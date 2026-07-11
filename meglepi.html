@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neked ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:auto;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+}
+
+.envelope{
+    width:280px;
+    height:180px;
+    margin:auto;
+    position:relative;
+    cursor:pointer;
+    transition:.6s;
+}
+
+.base{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:100%;
+    background:#ff5d94;
+    border-radius:0 0 12px 12px;
+}
+
+.top{
+    position:absolute;
+    border-left:140px solid transparent;
+    border-right:140px solid transparent;
+    border-top:95px solid #ff8db7;
+    transform-origin:top;
+    transition:1s;
+    z-index:5;
+}
+
+.letter{
+    position:absolute;
+    left:10px;
+    top:10px;
+    width:260px;
+    min-height:160px;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    transition:1s;
+    z-index:1;
+}
+
+.envelope.open .top{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translateY(-170px);
+}
+
+#typed{
+    font-size:20px;
+    line-height:32px;
+    color:#444;
+    white-space:pre-wrap;
+}
+
+.hidden{
+    display:none;
+}
+
+.show{
+    display:block;
+    animation:fade 1s;
+    margin-top:60px;
+}
+
+@keyframes fade{
+
+from{
+    opacity:0;
+    transform:translateY(30px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+.counter{
+    margin-top:40px;
+    font-size:30px;
+    font-weight:bold;
+    color:#ff2f75;
+    line-height:1.7;
+}
+
+img{
+    margin-top:40px;
+    max-width:500px;
+    width:90%;
+    border-radius:25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<h1>💌 Van egy leveled... 💌</h1>
+
+<p>Kattints a borítékra! ❤️</p>
+
+
+<div class="envelope" id="envelope">
+
+<div class="top"></div>
+
+<div class="base"></div>
+
+<div class="letter">
+❤️
+</div>
+
+</div>
+
+
+<div class="hidden" id="content">
+
+<h2>Neked írtam... ❤️</h2>
+
+<p id="typed"></p>
+
+
+<h2>Együtt vagyunk:</h2>
+
+<div id="counter" class="counter"></div>
+
+
+<img src="kepek/kepunk.jpg" alt="közös képunk">
+
+
+</div>
+
+
+<script>
+
+
+const envelope=document.getElementById("envelope");
+
+const content=document.getElementById("content");
+
+const typed=document.getElementById("typed");
+
+
+const text=`Szia Picur! ❤️
+
+Szeretném, hogy tudd, mennyire fontos vagy nekem.
+
+Nagyon boldog vagyok, hogy megismerhettelek,
+és hogy együtt lehetünk.
+
+Minden közös pillanatunk különleges számomra.
+
+A mosolyod, a nevetésed és az, ahogy mellettem vagy,
+mindig jobbá teszi a napjaimat.
+
+Köszönöm, hogy vagy nekem.
+
+Köszönöm az összes szép emléket,
+a sok nevetést és minden apró pillanatot.
+
+Remélem, hogy még nagyon sok boldog napot tölthetünk együtt.
+
+Te vagy az én kis szökökutam. ❤️
+
+Nagyon szeretlek! 💖`;
+
+
+let index=0;
+
+
+function typeText(){
+
+if(index < text.length){
+
+typed.innerHTML += text.charAt(index);
+
+index++;
+
+setTimeout(typeText,50);
+
+}
+else{
+
+setTimeout(showFinal,1000);
+
+}
+
+}
+
+
+
+envelope.onclick=function(){
+
+envelope.classList.add("open");
+
+
+setTimeout(()=>{
+
+content.classList.remove("hidden");
+
+content.classList.add("show");
+
+typeText();
+
+},1200);
+
+
+};
+
+
+// A számláló és kép elrejtése induláskor
+
+document.getElementById("counter").style.display="none";
+
+document.querySelector("img").style.display="none";
+
+
+// Amikor a szöveg véget ér, megjelenik a számláló és a kép
+
+function showFinal(){
+
+document.getElementById("counter").style.display="block";
+
+document.querySelector("img").style.display="inline-block";
+
+}
+
+
+
+
+
+// SZÁMLÁLÓ
+
+
+const startDate=new Date("2026-04-26T14:00:00");
+
+
+function updateCounter(){
+
+const now=new Date();
+
+
+let years=now.getFullYear()-startDate.getFullYear();
+
+let months=now.getMonth()-startDate.getMonth();
+
+let days=now.getDate()-startDate.getDate();
+
+let hours=now.getHours()-startDate.getHours();
+
+let minutes=now.getMinutes()-startDate.getMinutes();
+
+let seconds=now.getSeconds()-startDate.getSeconds();
+
+
+
+if(seconds<0){
+
+seconds+=60;
+minutes--;
+
+}
+
+
+if(minutes<0){
+
+minutes+=60;
+hours--;
+
+}
+
+
+if(hours<0){
+
+hours+=24;
+days--;
+
+}
+
+
+if(days<0){
+
+let lastDay=new Date(
+now.getFullYear(),
+now.getMonth(),
+0
+).getDate();
+
+days+=lastDay;
+
+months--;
+
+}
+
+
+if(months<0){
+
+months+=12;
+
+years--;
+
+}
+
+
+
+document.getElementById("counter").innerHTML=
+
+years+" év ❤️<br>"+
+months+" hónap ❤️<br>"+
+days+" nap ❤️<br>"+
+hours+" óra ❤️<br>"+
+minutes+" perc ❤️<br>"+
+seconds+" másodperc ❤️";
+
+
+}
+
+
+setInterval(updateCounter,1000);
+
+updateCounter();
+
+
+
+// SZÍVEK
+
+
+const hearts=document.querySelector(".hearts");
+
+
+for(let i=0;i<60;i++){
+
+let heart=document.createElement("span");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+hearts.appendChild(heart);
+
+}
+
+
+</script>
+
+
+</div>
+
+</body>
+</html>

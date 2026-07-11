@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boldog Névnapot ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<h1>Szia Picur! ❤️</h1>
+
+<p>
+Boldog névnapot szeretnék kívánni neked ezzel a kis vicces meglepivel.
+<br><br>
+Remélem mosolyt csal az arcodra, mert minden percet imádok veled tölteni.
+<br><br>
+Készítettem neked egy kis játékot, amit csak neked csináltam.💕
+</p>
+
+<a href="kerdes1.html">
+<button class="btn">
+🎁 Meglepi kinyitása
+</button>
+</a>
+
+</div>
+
+<script>
+
+const hearts=document.querySelector(".hearts");
+
+for(let i=0;i<40;i++){
+
+const heart=document.createElement("span");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+hearts.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
